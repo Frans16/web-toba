@@ -1,0 +1,23 @@
+---
+interface Props {
+  tone?: 'ivory' | 'ivory-on-dark';
+}
+
+const { tone = 'ivory' } = Astro.props;
+const midColor = tone === 'ivory' ? '#B58938' : '#F7F1E8';
+const patternId = `ulos-${crypto.randomUUID()}`;
+---
+
+<div class="h-1 w-full" aria-hidden="true">
+  <svg width="100%" height="4" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id={patternId} width="20" height="4" patternUnits="userSpaceOnUse">
+        <rect width="20" height="4" fill="#16232C"></rect>
+        <polygon points="0,4 5,1 10,4" fill="#8F2620"></polygon>
+        <polygon points="10,4 15,1 20,4" fill="#8F2620"></polygon>
+        <polygon points="5,4 10,2 15,4" fill={midColor}></polygon>
+      </pattern>
+    </defs>
+    <rect width="100%" height="4" fill={`url(#${patternId})`}></rect>
+  </svg>
+</div>

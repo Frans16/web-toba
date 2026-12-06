@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalPath = Astro.url.pathname;
+---
+
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Seo title={title} description={description} canonicalPath={canonicalPath} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

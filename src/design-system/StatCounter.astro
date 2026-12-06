@@ -1,0 +1,49 @@
+---
+import type { StatFigure } from '../data/stats';
+
+interface Props {
+  stat: StatFigure;
+  tone?: 'light' | 'dark';
+}
+
+const { stat, tone = 'light' } = Astro.props;
+
+const numericTarget = stat.isIllustrative ? null : stat.value.split(',')[0].replace(/\D/g, '');
+const format = stat.value.includes('.') ? 'dot' : 'plain';
+
+const tones = {
+  light: {
+    hover: 'hover:bg-light-surface-container',
+    value: 'text-light-on-surface',
+    illustrative: 'text-light-on-surface-variant',
+    unit: 'text-light-primary',
+    label: 'text-light-on-surface-variant',
+    icon: 'text-light-outline',
+  },
+  dark: {
+    hover: 'hover:bg-light-on-primary/5',
+    value: 'text-light-on-primary',
+    illustrative: 'text-tiga-bolit-ivory/60',
+    unit: 'text-accent',
+    label: 'text-tiga-bolit-ivory/70',
+    icon: 'text-accent',
+  },
+};
+
+const t = tones[tone];
+---
+
+<div class={`px-6 py-5 flex items-center justify-between gap-3 ${t.hover} transition-colors duration-state-change`}>
+  <div class="flex flex-col gap-0.5">
+    <div class={`font-mono text-headline-lg ${t.value} tabular-nums flex items-center gap-1`}>
+      {stat.isIllustrative ? (
+        <span class={`font-body text-body-md ${t.illustrative} italic`}>{stat.value}</span>
+      ) : (
+        <span class="counter-value" data-target={numericTarget} data-format={format}>{stat.value}</span>
+      )}
+      {stat.unit && <span class={`font-label text-label-sm ${t.unit}`}>{stat.unit}</span>}
+    </div>
+    <span class={`font-body text-body-md ${t.label}`}>{stat.label}</span>
+  </div>
+  <span class={`material-symbols-outlined text-headline-md ${t.icon}`} aria-hidden="true">{stat.icon}</span>
+</div>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  address: string;
+  quickLinks: { label: string; href: string }[];
+  copyright: string;
+  attributions: { title: string; author: string; license: string }[];
+  disclaimer: string;
+}
+
+const { address, quickLinks, copyright, attributions, disclaimer } = Astro.props;
+---
+
+<footer id="kontak" class="bg-tiga-bolit-dark text-light-on-primary border-t border-light-secondary">
+  <div class="max-w-[96rem] mx-auto px-page-margin pt-10 pb-4 grid grid-cols-1 md:grid-cols-12 gap-8">
+    <div class="md:col-span-5 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <img src="/images/logo-kabupaten-toba.png" alt="Lambang Kabupaten Toba" class="w-9 h-9 object-contain" />
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-primary">Pemerintah Kabupaten Toba</span>
+          <span class="font-label text-label-sm text-tiga-bolit-ivory">Dinas Komunikasi dan Informatika</span>
+        </div>
+      </div>
+      <p class="font-body text-body-md text-tiga-bolit-ivory max-w-md">{address}</p>
+    </div>
+
+    <div class="md:col-span-7 flex flex-col gap-2">
+      <span class="font-label text-label-sm uppercase text-accent">Tautan Cepat</span>
+      <div class="flex flex-wrap gap-x-6 gap-y-1">
+        {quickLinks.map((link) => (
+          <a href={link.href} class="font-body text-body-md text-tiga-bolit-ivory hover:underline">{link.label}</a>
+        ))}
+      </div>
+      <span class="font-mono text-label-sm text-tiga-bolit-ivory pt-2">{copyright}</span>
+    </div>
+  </div>
+
+  <div class="max-w-[96rem] mx-auto px-page-margin pb-6 flex flex-col gap-1.5 border-t border-light-secondary/50 pt-4">
+    <p class="font-body text-label-sm text-tiga-bolit-ivory/70">{disclaimer}</p>
+    <p class="font-body text-label-sm text-tiga-bolit-ivory/70">
+      Foto: {attributions.map((a, i) => (
+        <>
+          {a.title} ({a.author}, {a.license}){i < attributions.length - 1 ? ' · ' : ''}
+        </>
+      ))}
+    </p>
+  </div>
+
+  <div aria-hidden="true" class="h-1 w-full" style="background: linear-gradient(90deg, #8F2620 0 33.33%, #16232C 33.33% 66.66%, #F7F1E8 66.66% 100%); background-size: 60px 4px;"></div>
+</footer>

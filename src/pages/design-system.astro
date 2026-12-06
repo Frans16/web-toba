@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../design-system/Button.astro';
+import Badge from '../design-system/Badge.astro';
+import ServiceTile from '../design-system/ServiceTile.astro';
+import NewsCard from '../design-system/NewsCard.astro';
+import VideoCard from '../design-system/VideoCard.astro';
+import StatCounter from '../design-system/StatCounter.astro';
+import OrnamentDivider from '../design-system/OrnamentDivider.astro';
+import OrnamentBackground from '../design-system/OrnamentBackground.astro';
+import Footer from '../design-system/Footer.astro';
+import { stats } from '../data/stats';
+
+// Literal class strings (not template-literal interpolation): Tailwind v4's
+// scanner finds candidate classes by regex over the raw file text, and tree-shakes
+// any theme variable with no literal class referencing it. Interpolated
+// `bg-${token}` strings are invisible to that scanner and silently produce no CSS.
+const colorTokens = [
+  { name: 'accent', class: 'bg-accent' },
+  { name: 'tiga-bolit-red', class: 'bg-tiga-bolit-red' },
+  { name: 'tiga-bolit-dark', class: 'bg-tiga-bolit-dark' },
+  { name: 'tiga-bolit-ivory', class: 'bg-tiga-bolit-ivory' },
+  { name: 'light-primary', class: 'bg-light-primary' },
+  { name: 'light-on-primary', class: 'bg-light-on-primary' },
+  { name: 'light-primary-container', class: 'bg-light-primary-container' },
+  { name: 'light-on-primary-container', class: 'bg-light-on-primary-container' },
+  { name: 'light-secondary', class: 'bg-light-secondary' },
+  { name: 'light-on-secondary', class: 'bg-light-on-secondary' },
+  { name: 'light-secondary-container', class: 'bg-light-secondary-container' },
+  { name: 'light-on-secondary-container', class: 'bg-light-on-secondary-container' },
+  { name: 'light-tertiary', class: 'bg-light-tertiary' },
+  { name: 'light-on-tertiary', class: 'bg-light-on-tertiary' },
+  { name: 'light-tertiary-container', class: 'bg-light-tertiary-container' },
+  { name: 'light-on-tertiary-container', class: 'bg-light-on-tertiary-container' },
+  { name: 'light-error', class: 'bg-light-error' },
+  { name: 'light-on-error', class: 'bg-light-on-error' },
+  { name: 'light-error-container', class: 'bg-light-error-container' },
+  { name: 'light-on-error-container', class: 'bg-light-on-error-container' },
+  { name: 'light-background', class: 'bg-light-background' },
+  { name: 'light-on-background', class: 'bg-light-on-background' },
+  { name: 'light-surface', class: 'bg-light-surface' },
+  { name: 'light-surface-dim', class: 'bg-light-surface-dim' },
+  { name: 'light-surface-bright', class: 'bg-light-surface-bright' },
+  { name: 'light-surface-container-lowest', class: 'bg-light-surface-container-lowest' },
+  { name: 'light-surface-container-low', class: 'bg-light-surface-container-low' },
+  { name: 'light-surface-container', class: 'bg-light-surface-container' },
+  { name: 'light-surface-container-high', class: 'bg-light-surface-container-high' },
+  { name: 'light-surface-container-highest', class: 'bg-light-surface-container-highest' },
+  { name: 'light-on-surface', class: 'bg-light-on-surface' },
+  { name: 'light-on-surface-variant', class: 'bg-light-on-surface-variant' },
+  { name: 'light-outline', class: 'bg-light-outline' },
+  { name: 'light-outline-variant', class: 'bg-light-outline-variant' },
+  { name: 'light-inverse-surface', class: 'bg-light-inverse-surface' },
+  { name: 'light-inverse-on-surface', class: 'bg-light-inverse-on-surface' },
+  { name: 'light-inverse-primary', class: 'bg-light-inverse-primary' },
+];
+
+const typeScale = [
+  { name: 'display-lg', class: 'text-display-lg' },
+  { name: 'display-lg-mobile', class: 'text-display-lg-mobile' },
+  { name: 'headline-lg', class: 'text-headline-lg' },
+  { name: 'headline-md', class: 'text-headline-md' },
+  { name: 'title-md', class: 'text-title-md' },
+  { name: 'body-lg', class: 'text-body-lg' },
+  { name: 'body-md', class: 'text-body-md' },
+  { name: 'label-lg', class: 'text-label-lg' },
+  { name: 'label-sm', class: 'text-label-sm' },
+  { name: 'mono-stat', class: 'text-mono-stat' },
+];
+
+const fallbackStat = { label: 'Contoh Statistik', value: '0', icon: 'bar_chart', isIllustrative: false };
+const sourcedStat = stats.find((s) => !s.isIllustrative) ?? fallbackStat;
+const illustrativeStat = { ...sourcedStat, label: 'Contoh Data Ilustratif', value: 'Data ilustratif', unit: undefined, isIllustrative: true };
+---
+
+<BaseLayout
+  title="Design System | Portal Kabupaten Toba (Proyek Redesign Independen)"
+  description="Showcase token warna, tipografi, dan komponen desain yang dipakai di revamp Portal Kabupaten Toba."
+>
+  <main class="max-w-[96rem] mx-auto px-page-margin py-section flex flex-col gap-section">
+    <h1 class="font-display text-display-lg text-light-on-surface">Toba Portal Design System</h1>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Color Tokens</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        {colorTokens.map((token) => (
+          <div class="flex flex-col gap-2">
+            <div class={`${token.class} h-16 rounded-md border border-light-outline-variant`}></div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">{token.name}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <OrnamentDivider />
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Type Scale</h2>
+      <div class="flex flex-col gap-3">
+        {typeScale.map((scale) => (
+          <div class="flex items-baseline gap-4 border-b border-light-outline-variant pb-3">
+            <span class="font-mono text-label-sm text-light-on-surface-variant w-40 shrink-0">{scale.name}</span>
+            <span class={`font-display ${scale.class} text-light-on-surface`}>Kabupaten Toba</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Button</h2>
+      <div class="flex gap-4">
+        <Button href="#" variant="primary">Primary</Button>
+        <Button href="#" variant="secondary">Secondary</Button>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Badge</h2>
+      <div class="flex gap-3">
+        <Badge label="Daerah" tone="primary" />
+        <Badge label="Pemerintahan" tone="secondary" />
+        <Badge label="Pembangunan" tone="tertiary" />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">ServiceTile</h2>
+      <div class="max-w-xs bg-light-surface-bright border border-light-outline-variant rounded-md">
+        <ServiceTile href="#" icon="account_balance_wallet" title="E-Keuangan" description="Aplikasi E-Budgeting Pemerintah Kabupaten Toba" />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">NewsCard</h2>
+      <NewsCard
+        href="#"
+        image="/images/hero-lake-toba.jpg"
+        imageAlt="Danau Toba dari Wisata Sippan"
+        category="Daerah"
+        date="5 Des 2026"
+        title="Contoh judul berita utama (featured)"
+        excerpt="Contoh ringkasan berita untuk varian featured."
+        source="Diskominfo Toba"
+        featured
+      />
+      <div class="max-w-xs">
+        <NewsCard
+          href="#"
+          image="/images/rumah-bolon.jpg"
+          imageAlt="Rumah Bolon, rumah tradisional Batak Toba"
+          category="Pemerintahan"
+          date="3 Des 2026"
+          title="Contoh judul berita (compact)"
+          excerpt="Contoh ringkasan untuk varian grid/compact."
+        />
+      </div>
+    </section>
+
+    <section class="relative bg-tiga-bolit-dark p-6 flex flex-col gap-4 overflow-hidden">
+      <OrnamentBackground />
+      <h2 class="relative font-headline text-headline-lg text-light-on-primary">VideoCard</h2>
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <VideoCard
+          title="Contoh video utama (featured)"
+          meta="Sorotan Utama · 1 Jan 2026"
+          duration="04:18"
+          thumbnail="/images/hero-lake-toba.jpg"
+          thumbnailAlt="Thumbnail video utama"
+          featured
+        />
+        <div class="lg:col-span-5">
+          <VideoCard
+            title="Contoh video (queue item)"
+            meta="1 Jan 2026"
+            duration="02:05"
+            thumbnail="/images/ulos-ceremony.jpg"
+            thumbnailAlt="Thumbnail video antrean"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">StatCounter</h2>
+      <div class="bg-tiga-bolit-ivory grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant">
+        <StatCounter stat={sourcedStat} />
+        <StatCounter stat={illustrativeStat} />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">OrnamentDivider</h2>
+      <OrnamentDivider tone="ivory" />
+      <OrnamentDivider tone="ivory-on-dark" />
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Footer</h2>
+    </section>
+  </main>
+
+  <Footer
+    address="Jl. Sutomo Pagar Batu No. 1, Balige, Kabupaten Toba Samosir, Sumatera Utara"
+    quickLinks={[
+      { label: 'Layanan Publik', href: '#layanan' },
+      { label: 'Berita', href: '#berita' },
+    ]}
+    copyright="© 2026 Pemerintah Kabupaten Toba"
+    attributions={[{ title: 'Contoh foto showcase', author: 'Herryz', license: 'CC BY 4.0' }]}
+    disclaimer="Proyek redesign independen untuk portofolio pribadi, bukan situs resmi Pemerintah Kabupaten Toba."
+  />
+</BaseLayout>

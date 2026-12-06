@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../design-system/Button.astro';
+import ServiceTile from '../design-system/ServiceTile.astro';
+import NewsCard from '../design-system/NewsCard.astro';
+import VideoCard from '../design-system/VideoCard.astro';
+import StatCounter from '../design-system/StatCounter.astro';
+import OrnamentDivider from '../design-system/OrnamentDivider.astro';
+import OrnamentBackground from '../design-system/OrnamentBackground.astro';
+import Footer from '../design-system/Footer.astro';
+import { navItems } from '../data/nav';
+import { hero } from '../data/hero';
+import { stats } from '../data/stats';
+import { featuredNews, newsGrid } from '../data/news';
+import { featuredVideo, videoQueue } from '../data/videos';
+import { appTiles } from '../data/apps';
+import { footerData } from '../data/footer';
+---
+
+<BaseLayout
+  title="Beranda | Portal Kabupaten Toba (Proyek Redesign Independen)"
+  description="Portal informasi dan layanan publik Kabupaten Toba: Dukcapil daring, perizinan OSS, transparansi APBD, PPID, berita, dan dokumentasi kegiatan pemerintah daerah."
+>
+  <div class="min-h-screen flex flex-col">
+    <!-- Header / nav -->
+    <header class="relative bg-tiga-bolit-ivory border-b border-light-outline-variant overflow-hidden" role="banner">
+      <div
+        aria-hidden="true"
+        class="h-1 w-full"
+        style="background: linear-gradient(90deg, #8F2620 0 33.33%, #16232C 33.33% 66.66%, #F7F1E8 66.66% 100%); background-size: 60px 4px;"
+      ></div>
+      <div
+        class="absolute inset-0 z-0 pointer-events-none"
+        aria-hidden="true"
+        style="opacity:0.5; background-image:url(/images/gorga-texture-navbar-v2.png); background-repeat:repeat-x; background-position:left center; background-size:360px auto;"
+      ></div>
+      <div class="relative z-10 max-w-[96rem] mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <img src="/images/logo-kabupaten-toba.png" alt="Lambang Kabupaten Toba" class="w-10 h-10 object-contain" />
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Kabupaten Toba</span>
+            <span class="font-label text-label-sm text-light-secondary">Portal Resmi Pemerintah</span>
+          </div>
+        </a>
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7">
+          {navItems.map((item, i) => (
+            <a
+              href={item.href}
+              class={i === 0
+                ? 'font-label text-label-lg text-light-primary'
+                : 'font-label text-label-lg text-light-on-surface hover:text-light-primary'}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <Button href="#layanan" variant="primary">Layanan Publik</Button>
+      </div>
+    </header>
+
+    <!-- Hero + quick-service dock + stat strip -->
+    <section id="layanan" class="relative min-h-[calc(100vh-5rem)] w-full overflow-hidden bg-tiga-bolit-dark text-light-on-primary flex flex-col">
+      <img src="/images/hero-lake-toba.jpg" alt="Danau Toba dan Rumah Bolon Batak Toba" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,28,36,0.62) 0%, rgba(16,28,36,0.78) 100%);"></div>
+
+      <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center gap-6 max-w-5xl mx-auto px-8 py-section">
+        <span class="font-label text-label-sm uppercase tracking-widest text-tiga-bolit-ivory">{hero.eyebrow}</span>
+        <h1 class="font-display text-display-lg lg:text-[64px] lg:leading-[1.08] text-light-on-primary text-balance">{hero.headline}</h1>
+        <p class="font-body text-body-lg lg:text-title-md max-w-2xl text-tiga-bolit-ivory">{hero.description}</p>
+
+        <form role="search" class="flex items-center w-full max-w-2xl rounded-full bg-light-surface-bright p-1.5 pl-6 border border-light-outline-variant">
+          <input
+            type="search"
+            aria-label="Cari layanan Kabupaten Toba"
+            placeholder={hero.searchPlaceholder}
+            class="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+          />
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span>Cari Layanan</span>
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span class="font-label text-label-sm text-tiga-bolit-ivory">{hero.popularLabel}</span>
+          {hero.popularLinks.map((link) => (
+            <a
+              href={link.href}
+              class="px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm hover:bg-light-primary transition-colors duration-state-change"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="relative z-20 max-w-[96rem] mx-auto px-page-margin w-full">
+        <OrnamentDivider tone="ivory-on-dark" />
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-light-secondary/30 py-8">
+          {stats.map((stat) => (
+            <StatCounter stat={stat} tone="dark" />
+          ))}
+        </div>
+      </div>
+
+      <a
+        href="#berita"
+        aria-label="Gulir ke konten berikutnya"
+        class="hero-scroll-cta absolute right-6 lg:right-10 bottom-28 lg:bottom-32 z-10 flex flex-col items-center gap-1 text-tiga-bolit-ivory hover:text-light-on-primary transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-sm [writing-mode:vertical-rl] tracking-widest">Gulir</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+      </a>
+    </section>
+
+    <!-- News -->
+    <section id="berita" class="bg-light-surface py-section">
+      <div class="max-w-[96rem] mx-auto px-page-margin flex flex-col gap-7">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-tiga-bolit-dark pb-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <polygon points="8,1 15,8 8,15 1,8" fill="#8F2620"></polygon>
+                <polygon points="8,4.5 11.5,8 8,11.5 4.5,8" fill="#F7F1E8"></polygon>
+              </svg>
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Berita Terkini</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Kabar Terbaru dari Toba</h2>
+          </div>
+          <a href="https://tobakab.go.id/pages/berita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+            <span>Lihat Semua Berita</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <NewsCard
+          href={featuredNews.href}
+          image={featuredNews.image}
+          imageAlt={featuredNews.imageAlt}
+          category={featuredNews.category}
+          date={featuredNews.date}
+          title={featuredNews.title}
+          excerpt={featuredNews.excerpt}
+          source={featuredNews.source}
+          featured
+        />
+
+        <OrnamentDivider tone="ivory-on-dark" />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {newsGrid.map((item) => (
+            <NewsCard
+              href={item.href}
+              image={item.image}
+              imageAlt={item.imageAlt}
+              category={item.category}
+              date={item.date}
+              title={item.title}
+              excerpt={item.excerpt}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="dokumentasi" class="relative bg-tiga-bolit-dark text-light-on-primary overflow-hidden">
+      <div class="h-2 w-full" aria-hidden="true">
+        <svg width="100%" height="8" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="beranda-ulos-doc" width="24" height="8" patternUnits="userSpaceOnUse">
+              <rect width="24" height="8" fill="#8F2620"></rect>
+              <polygon points="0,8 6,1 12,8" fill="#16232C"></polygon>
+              <polygon points="12,8 18,1 24,8" fill="#16232C"></polygon>
+              <polygon points="6,8 12,3 18,8" fill="#F7F1E8"></polygon>
+            </pattern>
+          </defs>
+          <rect width="100%" height="8" fill="url(#beranda-ulos-doc)"></rect>
+        </svg>
+      </div>
+
+      <OrnamentBackground opacity={0.07} />
+
+      <div class="relative z-10 max-w-[96rem] mx-auto px-page-margin py-section flex flex-col gap-7">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-light-secondary pb-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase tracking-wider text-accent">Video Terbaru</span>
+            <h2 class="font-headline text-headline-lg text-light-on-primary">Dokumentasi Kegiatan Pemkab Toba</h2>
+          </div>
+          <a href="https://tobakab.go.id/pages/berita.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-tiga-bolit-ivory hover:underline">
+            <span>Kanal Video Resmi</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <VideoCard
+            title={featuredVideo.title}
+            meta={featuredVideo.meta}
+            duration={featuredVideo.duration}
+            thumbnail={featuredVideo.thumbnail}
+            thumbnailAlt={featuredVideo.thumbnailAlt}
+            youtubeId={featuredVideo.youtubeId}
+            sourceUrl={featuredVideo.sourceUrl}
+            featured
+          />
+
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            {videoQueue.map((video) => (
+              <VideoCard
+                title={video.title}
+                meta={video.meta}
+                duration={video.duration}
+                thumbnail={video.thumbnail}
+                thumbnailAlt={video.thumbnailAlt}
+                youtubeId={video.youtubeId}
+                sourceUrl={video.sourceUrl}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App / service tiles -->
+    <section id="aplikasi" class="bg-tiga-bolit-ivory py-section">
+      <div class="max-w-[96rem] mx-auto px-page-margin flex flex-col gap-7">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#8F2620" stroke-width="1.8"></polygon>
+                  <polygon points="8,4.5 11.5,8 8,11.5 4.5,8" fill="#B58938"></polygon>
+                </svg>
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Digitalisasi Pemerintahan (SPBE)</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">Layanan &amp; Aplikasi Daerah</h2>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant">
+              Akses langsung sistem elektronik resmi Pemerintah Kabupaten Toba
+            </span>
+          </div>
+
+          <OrnamentDivider tone="ivory" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {appTiles.map((app) => (
+            <ServiceTile href={app.href} icon={app.icon} title={app.title} description={app.description} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Footer
+      address={footerData.address}
+      quickLinks={footerData.quickLinks}
+      copyright={footerData.copyright}
+      attributions={footerData.attributions}
+      disclaimer={footerData.disclaimer}
+    />
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var counters = document.querySelectorAll('.counter-value[data-target]');
+
+      function formatValue(val: number, fmt: string | null) {
+        return fmt === 'dot' ? val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : val.toString();
+      }
+
+      function animateCounter(el: Element) {
+        var target = parseInt(el.getAttribute('data-target') || '0', 10);
+        var fmt = el.getAttribute('data-format');
+        var duration = 1100;
+        var startTime: number | null = null;
+        function step(ts: number) {
+          if (!startTime) startTime = ts;
+          var progress = Math.min((ts - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatValue(Math.round(eased * target), fmt);
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = formatValue(target, fmt);
+        }
+        requestAnimationFrame(step);
+      }
+
+      if (!prefersReduced && counters.length && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        counters.forEach(function (el) {
+          io.observe(el);
+        });
+      }
+
+      var items = document.querySelectorAll('.video-queue-item');
+      var mainTitle = document.getElementById('main-video-title');
+      var mainMeta = document.getElementById('main-video-meta');
+      var mainMedia = document.getElementById('main-video-media');
+
+      function escapeHtml(value: string) {
+        return value
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function defaultMediaHTML(thumbnail: string, thumbnailAlt: string, duration: string, youtubeId: string, sourceUrl: string) {
+        var thumbSrc = escapeHtml(thumbnail);
+        var thumbAlt = escapeHtml(thumbnailAlt);
+        var safeDuration = escapeHtml(duration);
+        var safeYoutubeId = escapeHtml(youtubeId);
+        var safeSourceUrl = escapeHtml(sourceUrl);
+        var ariaLabel = youtubeId ? 'Putar Video Utama' : 'Buka Video di Situs Resmi';
+        var iconHTML = youtubeId
+          ? '<span id="main-video-play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>'
+          : '<span id="main-video-play-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">open_in_new</span>';
+        return (
+          '<img id="main-video-thumb" src="' + thumbSrc + '" alt="' + thumbAlt + '" class="w-full h-full object-cover" />' +
+          '<div class="absolute inset-0 bg-tiga-bolit-dark/30 flex items-center justify-center">' +
+          '<button type="button" id="main-video-play-btn" aria-label="' + ariaLabel + '" data-youtube-id="' + safeYoutubeId + '" data-source-url="' + safeSourceUrl + '" class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-tiga-bolit-ivory hover:bg-light-on-primary-container transition-colors duration-state-change">' +
+          iconHTML +
+          '</button></div>' +
+          '<span id="main-video-duration" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-tiga-bolit-dark/90 font-mono text-label-sm text-light-on-primary">' + safeDuration + '</span>'
+        );
+      }
+
+      function playYoutube(youtubeId: string) {
+        if (!mainMedia) return;
+        mainMedia.innerHTML =
+          '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + youtubeId + '?autoplay=1" ' +
+          'title="Pemutar video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      }
+
+      if (mainMedia) {
+        mainMedia.addEventListener('click', function (e) {
+          var target = e.target as Element;
+          var btn = target.closest('#main-video-play-btn');
+          if (!btn) return;
+          var youtubeId = btn.getAttribute('data-youtube-id') || '';
+          var sourceUrl = btn.getAttribute('data-source-url') || '';
+          if (youtubeId) {
+            playYoutube(youtubeId);
+          } else if (sourceUrl) {
+            window.open(sourceUrl, '_blank', 'noopener');
+          }
+        });
+      }
+
+      items.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          items.forEach(function (other) {
+            other.classList.remove('border-light-primary', 'bg-light-secondary/55');
+            other.classList.add('border-light-secondary', 'bg-light-secondary/25');
+          });
+          btn.classList.remove('border-light-secondary', 'bg-light-secondary/25');
+          btn.classList.add('border-light-primary', 'bg-light-secondary/55');
+          if (mainTitle) mainTitle.textContent = btn.getAttribute('data-video-title');
+          if (mainMeta) mainMeta.textContent = btn.getAttribute('data-video-meta');
+
+          var thumbnail = btn.getAttribute('data-video-thumbnail') || '';
+          var thumbnailAlt = btn.getAttribute('data-video-thumbnail-alt') || '';
+          var duration = btn.getAttribute('data-video-duration') || '';
+          var youtubeId = btn.getAttribute('data-video-youtube-id') || '';
+          var sourceUrl = btn.getAttribute('data-video-source-url') || '';
+          if (mainMedia) {
+            mainMedia.innerHTML = defaultMediaHTML(thumbnail, thumbnailAlt, duration, youtubeId, sourceUrl);
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

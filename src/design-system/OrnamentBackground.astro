@@ -1,0 +1,14 @@
+---
+interface Props {
+  opacity?: number;
+}
+
+const { opacity = 0.1 } = Astro.props;
+---
+
+<div
+  class="absolute inset-0 pointer-events-none"
+  aria-hidden="true"
+  style={`opacity:${opacity}; background-image:url(/images/gorga-texture-video.png); background-repeat:repeat; background-size:420px auto;`}
+>
+</div>
