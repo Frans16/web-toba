@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # superpowers plan workspace
 .superpowers/
+
+# antislop plugin (installed locally via /plugin, not part of this project)
+antislop.md
+.claude/skills/antislop/
